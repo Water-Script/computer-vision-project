@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import json
-import random
 from pathlib import Path
+import random
 
 import h5py
 import numpy
