@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import random
+import sys
 
 import h5py
 import numpy
@@ -91,3 +92,29 @@ class BraTSSliceDataset(Dataset):
                 image, mask = image.flip(-2), mask.flip(-2)
 
         return {"image": image, "mask": mask}
+
+
+def main():
+    sys.path.insert(0, "./")
+    root = Path("./data/brats2020")
+    metadata_csv = next(root.rglob("BraTS20 Training Metadata.csv"))
+    h5_dir = next(root.rglob("volume_*_slice_*.h5")).parent
+    print("h5_dir:", h5_dir)
+
+    meta = pandas.read_csv(metadata_csv)
+    split = split_volumes(meta["volume"].unique().tolist(), 0.15, 0.15, 42)
+    save_split(split, Path("./split.json"))
+
+    # Sanity checks: no patient in two splits, and every volume is accounted for.
+    sets = {name: set(ids) for name, ids in split.items()}
+    assert not (sets["train"] & sets["val"] or sets["train"] & sets["test"] or sets["val"] & sets["test"])
+    assert sum(len(s) for s in sets.values()) == meta["volume"].nunique()
+    print({name: len(ids) for name, ids in split.items()})
+
+    train_ds = BraTSSliceDataset(h5_dir, metadata_csv, split["train"], 0.1, True)
+    val_ds = BraTSSliceDataset(h5_dir, metadata_csv, split["val"])
+    print("train slices:", len(train_ds), "val slices:", len(val_ds))
+
+
+if __name__ == "__main__":
+    main()
