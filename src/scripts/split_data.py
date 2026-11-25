@@ -37,10 +37,10 @@ def load_split(path: Path) -> dict[str, list[int]]:
     return json.loads(path.read_text())
 
 
-#  (3, H, W) exclusive mask -> (H, W) with 0 = background, 1..3 = mask channels + 1.
+# Exclusive (..., 3, H, W) mask -> (..., H, W) class indices.
 def to_class_index(mask: torch.Tensor) -> torch.Tensor:
-    background = (mask.sum(dim = 0) == 0).float().unsqueeze(0)
-    return torch.cat([background, mask], dim = 0).argmax(dim = 0)
+    background = (mask.sum(dim = -3) == 0).float().unsqueeze(-3)
+    return torch.cat([background, mask], dim = -3).argmax(dim = -3)
 
 # Exclusive (..., 3, H, W) mask -> overlapping (..., 3, H, W) WT, TC, ET.
 def to_regions(mask: torch.Tensor) -> torch.Tensor:
@@ -85,6 +85,14 @@ class BraTSSliceDataset(Dataset):
         image = torch.from_numpy(image).permute(2, 0, 1).contiguous()
         mask = torch.from_numpy(mask).permute(2, 0, 1).contiguous()
 
+        for channel in range(image.shape[0]):
+            nonzero = image[channel] != 0
+            if nonzero.any():
+                values = image[channel][nonzero]
+                mean = values.mean()
+                std = values.std(unbiased = False).clamp_min(1e-6)
+                image[channel][nonzero] = ((values - mean) / std).clamp(-5, 5)
+
         if self.augment:
             if random.random() < 0.5:
                 image, mask = image.flip(-1), mask.flip(-1)
@@ -92,6 +100,16 @@ class BraTSSliceDataset(Dataset):
                 image, mask = image.flip(-2), mask.flip(-2)
 
         return {"image": image, "mask": mask}
+
+
+def find_dataset_files(data_root: Path) -> tuple[Path, Path]:
+    metadata_files = list(data_root.rglob("BraTS20 Training Metadata.csv"))
+    slice_files = list(data_root.rglob("volume_*_slice_*.h5"))
+    if not metadata_files:
+        raise FileNotFoundError(f"No BraTS20 Training Metadata.csv found under {data_root}")
+    if not slice_files:
+        raise FileNotFoundError(f"No volume_*_slice_*.h5 files found under {data_root}")
+    return metadata_files[0], slice_files[0].parent
 
 
 def main():
