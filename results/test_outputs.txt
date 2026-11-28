@@ -1,0 +1,4 @@
+WT Dice: 0.8972
+TC Dice: 0.8723
+ET Dice: 0.8279
+Mean Dice: 0.8658

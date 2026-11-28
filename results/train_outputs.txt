@@ -1,0 +1,27 @@
+Epoch 001/20 train_loss=0.4613 val_mean_dice=0.8251 (WT=0.8648, TC=0.7952, ET=0.8153)
+Saved best checkpoint to /content/drive/MyDrive/brats2020-archive/unet_best.pt
+Epoch 002/20 train_loss=0.3675 val_mean_dice=0.8305 (WT=0.8686, TC=0.7959, ET=0.8272)
+Saved best checkpoint to /content/drive/MyDrive/brats2020-archive/unet_best.pt
+Epoch 003/20 train_loss=0.3439 val_mean_dice=0.8628 (WT=0.8926, TC=0.8446, ET=0.8512)
+Saved best checkpoint to /content/drive/MyDrive/brats2020-archive/unet_best.pt
+Epoch 004/20 train_loss=0.3280 val_mean_dice=0.8515 (WT=0.8886, TC=0.8416, ET=0.8242)
+Epoch 005/20 train_loss=0.3203 val_mean_dice=0.8513 (WT=0.8875, TC=0.8242, ET=0.8422)
+Epoch 006/20 train_loss=0.3128 val_mean_dice=0.8727 (WT=0.9020, TC=0.8538, ET=0.8622)
+Saved best checkpoint to /content/drive/MyDrive/brats2020-archive/unet_best.pt
+Epoch 007/20 train_loss=0.3082 val_mean_dice=0.8636 (WT=0.8912, TC=0.8334, ET=0.8663)
+Epoch 008/20 train_loss=0.3043 val_mean_dice=0.8716 (WT=0.8926, TC=0.8585, ET=0.8637)
+Epoch 009/20 train_loss=0.3000 val_mean_dice=0.8749 (WT=0.8947, TC=0.8625, ET=0.8676)
+Saved best checkpoint to /content/drive/MyDrive/brats2020-archive/unet_best.pt
+Epoch 010/20 train_loss=0.2950 val_mean_dice=0.8705 (WT=0.8965, TC=0.8522, ET=0.8627)
+Epoch 011/20 train_loss=0.2948 val_mean_dice=0.8735 (WT=0.8995, TC=0.8508, ET=0.8703)
+Epoch 012/20 train_loss=0.2886 val_mean_dice=0.8699 (WT=0.9003, TC=0.8478, ET=0.8615)
+Epoch 013/20 train_loss=0.2860 val_mean_dice=0.8734 (WT=0.8992, TC=0.8582, ET=0.8628)
+Epoch 014/20 train_loss=0.2815 val_mean_dice=0.8756 (WT=0.9005, TC=0.8658, ET=0.8606)
+Saved best checkpoint to /content/drive/MyDrive/brats2020-archive/unet_best.pt
+Epoch 015/20 train_loss=0.2832 val_mean_dice=0.8538 (WT=0.8814, TC=0.8340, ET=0.8459)
+Epoch 016/20 train_loss=0.2807 val_mean_dice=0.8628 (WT=0.8986, TC=0.8298, ET=0.8600)
+Epoch 017/20 train_loss=0.2754 val_mean_dice=0.8746 (WT=0.8963, TC=0.8591, ET=0.8684)
+Epoch 018/20 train_loss=0.2744 val_mean_dice=0.8705 (WT=0.8974, TC=0.8614, ET=0.8527)
+Epoch 019/20 train_loss=0.2735 val_mean_dice=0.8809 (WT=0.9070, TC=0.8681, ET=0.8676)
+Saved best checkpoint to /content/drive/MyDrive/brats2020-archive/unet_best.pt
+Epoch 020/20 train_loss=0.2706 val_mean_dice=0.8653 (WT=0.8975, TC=0.8318, ET=0.8664)
