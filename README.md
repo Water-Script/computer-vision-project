@@ -100,7 +100,10 @@ Dice) by default; use `--volumes 35 92 178` to choose patients yourself.
 
 ## Running on Colab
 
-After the data-preparation cells in `notebooks/ComputerVisionProject.ipynb` (data unzipped
+`notebooks/evaluation_colab.ipynb` runs the full evaluation (test patients only, on Colab's
+local disk) and downloads `results.zip`; instructions are at the top of the notebook.
+
+Or, after the data-preparation cells in `notebooks/ComputerVisionProject.ipynb` (data unzipped
 to `data/brats2020`, checkpoint on Drive):
 
 ```python
@@ -118,4 +121,13 @@ Pooled Dice from `test.py`:
 |---|---|---|---|
 | 0.8972 | 0.8723 | 0.8279 | 0.8658 |
 
-Per-patient metrics: see `results/per_patient_summary.txt` (once generated).
+Per-patient 3D metrics from `evaluate_per_patient.py` (mean ± std over 55 patients, median in brackets);
+full table in `results/per_patient_summary.txt`, per-patient rows in `results/per_patient_metrics.csv`:
+
+| Metric | WT | TC | ET |
+|---|---|---|---|
+| Dice | 0.884 ± 0.087 (0.913) | 0.803 ± 0.258 (0.923) | 0.696 ± 0.320 (0.846) |
+| HD95 (mm) | 12.78 ± 15.72 (6.56) | 8.92 ± 14.10 (3.00) | 40.15 ± 106.87 (2.00) |
+
+5 test patients have no enhancing tumor in the ground truth; following the BraTS convention, any
+false-positive ET prediction there scores Dice 0 / HD95 373.13 mm, which pulls the ET mean down.
