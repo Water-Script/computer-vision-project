@@ -221,3 +221,9 @@ __marimo__/
 
 # MacOS stuff
 .DS_Store
+
+# Model weights and data (too large / reproducible; share weights via a link instead)
+*.pt
+*.pth
+checkpoints/
+data/
