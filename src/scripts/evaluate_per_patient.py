@@ -179,7 +179,7 @@ def predict_volumes(model: UNet, dataset: BraTSSliceDataset, loader: DataLoader,
 def summarize(results: pandas.DataFrame) -> str:
     """Text summary: mean +/- std and median of each metric over patients, plus pooled Dice."""
     lines = [f"Per-patient evaluation on {len(results)} test patients", ""]
-    lines.append(f"{'Metric':<22}{'WT':>20}{'TC':>20}{'ET':>20}")
+    lines.append(f"{'Metric':<22}{'WT':>24}{'TC':>24}{'ET':>24}")
     for metric, label in (
         ("dice", "Dice"),
         ("hd95", "HD95 (mm)"),
@@ -189,10 +189,10 @@ def summarize(results: pandas.DataFrame) -> str:
         cells = []
         for region in REGION_NAMES:
             values = results[f"{region}_{metric}"].dropna()
-            cells.append(f"{values.mean():.4f} +/- {values.std():.4f}")
-        lines.append(f"{label + ' mean+/-std':<22}" + "".join(f"{cell:>20}" for cell in cells))
+            cells.append(f"{values.mean():.3f} +/- {values.std():.3f}")
+        lines.append(f"{label + ' mean+/-std':<22}" + "".join(f"{cell:>24}" for cell in cells))
         medians = [f"{results[f'{region}_{metric}'].dropna().median():.4f}" for region in REGION_NAMES]
-        lines.append(f"{label + ' median':<22}" + "".join(f"{cell:>20}" for cell in medians))
+        lines.append(f"{label + ' median':<22}" + "".join(f"{cell:>24}" for cell in medians))
     lines.append("")
     lines.append(f"Mean Dice over regions and patients: {results['mean_dice'].mean():.4f}")
 
