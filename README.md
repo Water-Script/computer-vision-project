@@ -100,7 +100,10 @@ Dice) by default; use `--volumes 35 92 178` to choose patients yourself.
 
 ## Running on Colab
 
-After the data-preparation cells in `notebooks/ComputerVisionProject.ipynb` (data unzipped
+`notebooks/evaluation_colab.ipynb` runs the full evaluation (test patients only, on Colab's
+local disk) and downloads `results.zip`; instructions are at the top of the notebook.
+
+Or, after the data-preparation cells in `notebooks/ComputerVisionProject.ipynb` (data unzipped
 to `data/brats2020`, checkpoint on Drive):
 
 ```python
