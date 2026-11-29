@@ -69,7 +69,7 @@ python -m src.scripts.train --epochs 20 --batch-size 4 \
 The checkpoint with the best mean validation Dice is kept. We trained for 20 epochs on a
 Colab Tesla T4 (see the notebook); the log is in `results/train_outputs.txt`.
 
-**Trained weights:** `unet_best.pt` is not stored in git. Download link: _TODO (add Drive link)_.
+**Trained weights:** `unet_best.pt` is not stored in git. Download it from the [shared Google Drive folder](https://drive.google.com/drive/folders/1O7A1AYvUSh_knGGpCahgIbhT3_UK9dsg?usp=sharing) (`unet_best.pt`, 27.6 MB; the folder also has the dataset zip).
 Put it in `checkpoints/unet_best.pt`.
 
 ## 4. Evaluation
