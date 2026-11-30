@@ -245,6 +245,7 @@ def plot_dice_distribution(results: pandas.DataFrame, out_stem: Path) -> None:
 
 
 def main() -> None:
+    """Parse arguments, predict every test patient, and write the CSV, summary and box plot."""
     parser = argparse.ArgumentParser(description="Per-patient 3D Dice / HD95 evaluation on the BraTS test split.")
     parser.add_argument("--data-root", type=Path, default=Path("data/brats2020"))
     parser.add_argument("--split", type=Path, default=Path("results/split.json"))

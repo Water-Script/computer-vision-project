@@ -96,6 +96,7 @@ def show_grey(axis: plt.Axes, image: numpy.ndarray) -> None:
 
 
 def main() -> None:
+    """Parse arguments, pick patients, run the model on one slice each, and save the figure."""
     parser = argparse.ArgumentParser(description="Plot ground truth vs. prediction for selected test patients.")
     parser.add_argument("--data-root", type=Path, default=Path("data/brats2020"))
     parser.add_argument("--split", type=Path, default=Path("results/split.json"))
