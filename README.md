@@ -30,9 +30,20 @@ results/                            logs, split, metrics and figures
 
 ## Setup
 
+Requires Python 3.10 or newer. Install the libraries with:
+
 ```bash
 pip install -r requirements.txt
 ```
+
+| Library | Used for |
+|---|---|
+| `torch` | U-Net model, training and inference (a CUDA GPU is recommended for training) |
+| `numpy`, `scipy` | array handling; HD95 distance transforms in per-patient evaluation |
+| `pandas` | slice metadata CSV, per-patient metrics table |
+| `h5py` | reading the `.h5` MRI slices |
+| `matplotlib` | training curves and qualitative figures |
+| `kaggle` | downloading the dataset |
 
 All commands below are run from the repository root.
 
