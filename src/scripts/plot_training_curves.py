@@ -66,6 +66,7 @@ def style_axis(axis: plt.Axes) -> None:
 
 
 def plot(history: dict[str, list[float]], out_stem: Path) -> None:
+    """Draw the two-panel training-curve figure and save it as <out_stem>.png and .pdf."""
     epochs = history["epoch"]
     # The checkpoint kept by train.py is the epoch with the highest mean validation Dice.
     best_index = max(range(len(epochs)), key=lambda i: history["mean"][i])
@@ -116,6 +117,7 @@ def plot(history: dict[str, list[float]], out_stem: Path) -> None:
 
 
 def main() -> None:
+    """Parse command-line arguments, read the log, and save the figure."""
     parser = argparse.ArgumentParser(description="Plot training curves from a train.py log.")
     parser.add_argument("--log", type=Path, default=Path("results/train_outputs.txt"))
     parser.add_argument("--out", type=Path, default=Path("results/figures/training_curves"))
